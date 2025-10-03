@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos de Estudiantes taller de arte</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            color: #0056b3;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .student-card {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #f9f9f9;
+        }
+        .student-card h2 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .student-card p {
+            margin: 5px 0;
+        }
+        .student-card span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Listado de Estudiantes del taller de arte Victor Martinez</h1>
+        {% if estudiantes %}
+            {% for estudiante in estudiantes %}
+                <div class="student-card">
+                    <h2>{{ estudiante.nombre }}</h2>
+                    <p><span>Edad:</span> {{ estudiante.edad }} años</p>
+                    <p><span>Carrera:</span> {{ estudiante.carrera }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No hay estudiantes para mostrar.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
